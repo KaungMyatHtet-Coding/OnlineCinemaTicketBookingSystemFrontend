@@ -24,7 +24,7 @@ export const AdminDashboard = () => {
     return (
         <div className="min-h-screen bg-gradient-primary">
             <div className="flex">
-                <Sidebar currentPage={currentPage} onPageChange={handlePageChange} />
+                <Sidebar onPageChange={handlePageChange} />
                 <div className="flex-1 flex flex-col">
                     <main className="flex-1 p-6 overflow-auto">
                         <Outlet />

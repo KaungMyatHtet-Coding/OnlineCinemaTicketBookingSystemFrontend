@@ -257,7 +257,7 @@ export const BookingPage = () => {
             body: {
                 showtimeId: selectedShowtime.showtimeId,
                 seatNumbers: selectedSeats,
-                cardDetails: {
+                cardDetails: import.meta.env.DEV && import.meta.env.VITE_LOCAL_DEMO === "true" ? { cardNumber: "DEMO", expiryDate: "DEMO", cvc: "DEMO" } : {
                     cardNumber: paymentInfo.cardNumber,
                     expiryDate: paymentInfo.expiry,
                     cvc: paymentInfo.cvc
@@ -452,11 +452,11 @@ export const BookingPage = () => {
                     <div className="space-y-4">
                         <div>
                             <Label htmlFor="name">Full Name</Label>
-                            <Input id="name" placeholder="John Doe" className="bg-secondary/50" value={contactInfo.name} onChange={e => setContactInfo({...contactInfo, name: e.target.value})} />
+                            <Input id="name" autoComplete="name" placeholder="John Doe" className="bg-secondary/50" value={contactInfo.name} onChange={e => setContactInfo({...contactInfo, name: e.target.value})} />
                         </div>
                          <div>
                             <Label htmlFor="email">Email</Label>
-                            <Input id="email" type="email" placeholder="john.doe@example.com" className="bg-secondary/50" value={contactInfo.email} onChange={e => setContactInfo({...contactInfo, email: e.target.value})} />
+                            <Input id="email" type="email" autoComplete="email" placeholder="john.doe@example.com" className="bg-secondary/50" value={contactInfo.email} onChange={e => setContactInfo({...contactInfo, email: e.target.value})} />
                         </div>
                     </div>
                 </Card>
@@ -464,7 +464,7 @@ export const BookingPage = () => {
                 {/* Payment Details */}
                  <Card className="p-4 mb-6 bg-card/50 border-border/50">
                     <h2 className="text-lg font-semibold mb-4 flex items-center"><CreditCard className="w-5 h-5 mr-2" />Payment Details</h2>
-                    <div className="space-y-4">
+                    {import.meta.env.DEV && import.meta.env.VITE_LOCAL_DEMO === "true" ? <p>Demo payment only. Do not enter card details.</p> : <div className="space-y-4">
                         <div>
                             <Label htmlFor="cardNumber">Card Number</Label>
                             <Input id="cardNumber" placeholder="**** **** **** ****" className="bg-secondary/50" value={paymentInfo.cardNumber} onChange={e => setPaymentInfo({...paymentInfo, cardNumber: e.target.value})} />
@@ -479,7 +479,7 @@ export const BookingPage = () => {
                                 <Input id="cvc" placeholder="***" className="bg-secondary/50" value={paymentInfo.cvc} onChange={e => setPaymentInfo({...paymentInfo, cvc: e.target.value})} />
                             </div>
                         </div>
-                    </div>
+                    </div>}
                 </Card>
 
                 <Button onClick={handleConfirmBooking} disabled={loading} className="w-full bg-gradient-accent hover:shadow-glow text-lg font-bold py-3">

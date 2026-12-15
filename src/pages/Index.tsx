@@ -99,7 +99,6 @@ const Index = () => {
       case "discover":
         return (
           <DiscoverPage
-            onPageChange={handlePageChange}
             isAuthenticated={isAuthenticated}
           />
         );
@@ -112,17 +111,11 @@ const Index = () => {
         );
       case "booking":
         return (
-          <BookingPage
-            movieId={selectedMovieId}
-            onBack={() => setCurrentPage("home")}
-          />
+          <BookingPage />
         );
       case "details":
         return (
-          <MovieDetailsPage
-            movieId={selectedMovieId}
-            onPageChange={handlePageChange}
-          />
+          <MovieDetailsPage />
         );
       case "profile":
         return <ProfilePage />;
@@ -131,11 +124,10 @@ const Index = () => {
       case "food":
         return <FoodComboPage />;
       case "admin":
-        return <AdminDashboard onLogout={handleLogout} />;
+        return <AdminDashboard />;
       default:
         return (
           <HomePage
-            onPageChange={handlePageChange}
             isAuthenticated={isAuthenticated}
           />
         );

@@ -1,73 +1,27 @@
-# Welcome to your Lovable project
+# Celestix Cinema ? frontend
 
-## Project info
+React and TypeScript client for a cinema booking and administration demo. It uses Vite, React Router, Tailwind CSS and shadcn-style components. The companion [Spring Boot backend](https://github.com/KaungMyatHtet-Coding/OnlineCinemaTicketBookingSystemBackend) supplies the API, booking rules and persistence.
 
-**URL**: https://lovable.dev/projects/eac0ebf2-871a-472d-9a46-a9e74605f610
+## Local demo
 
-## How can I edit this code?
+Use Node.js 22 and npm, and start the backend in its **local** profile first. The backend README describes the isolated database and mocked integrations. In PowerShell:
 
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/eac0ebf2-871a-472d-9a46-a9e74605f610) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+```powershell
+npm.cmd ci
+$env:VITE_API_BASE_URL = 'http://127.0.0.1:8081/api/v1'
+$env:VITE_LOCAL_DEMO = 'true'
+npm.cmd run dev -- --host 127.0.0.1 --port 8082 --strictPort
 ```
 
-**Edit a file directly in GitHub**
+Open `http://localhost:8082`. If a Windows repository is accessible through multiple drive aliases, use the same physical path for installation and builds. Local demo mode disables chatbot requests and uses demo payment placeholders; do not enter payment card details. Never put private API keys in `VITE_` variables: browser bundles expose them.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+```powershell
+.\node_modules\.bin\tsc.cmd --noEmit -p tsconfig.app.json
+npm.cmd run build
+```
 
-**Use GitHub Codespaces**
+Stop the development server with `Ctrl+C`. There is no frontend automated test script. User-reported local checks cover browsing, login, bookings, simulated payment, food and administration; see the backend's [Phase 1 recovery notes](https://github.com/KaungMyatHtet-Coding/OnlineCinemaTicketBookingSystemBackend/blob/main/PHASE1_RECOVERY.md).
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## Architecture and limitations
 
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/eac0ebf2-871a-472d-9a46-a9e74605f610) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+Pages use React Router and call `/api/v1` through `src/lib/api.ts`; authenticated calls attach a bearer token. Catalog and showtime screens drive booking, profile and food-order flows; administrative screens call management APIs. The demo is intended for a trusted local machine. Server-side role enforcement and booking concurrency need further work. Local integration stubs are not a general network firewall, and browser/backend egress has not been independently verified for every path. Do not deploy publicly or use real cards with this version.

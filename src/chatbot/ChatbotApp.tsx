@@ -4,6 +4,7 @@ import ChatbotIcon from "./components/ChatbotIcon";
 import ChatForm from "./components/ChatForm";
 import ChatMessage from "./components/ChatMessage";
 import { generateCompanyInfo } from "./components/companyInfo";
+import { ChevronDown, MessageCircle, X } from "lucide-react";
 import "./Chatbot.css";
 
 type Role = "user" | "model";
@@ -21,12 +22,21 @@ const ChatbotApp = () => {
     const chatBodyRef = useRef<HTMLDivElement | null>(null);
 
     useEffect(() => {
+        if (import.meta.env.DEV && import.meta.env.VITE_LOCAL_DEMO === "true") return;
+        const fonts = document.createElement("link");
+        fonts.rel = "stylesheet";
+        fonts.href = "https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap";
+        document.head.appendChild(fonts);
+        return () => fonts.remove();
+    }, []);
+
+    useEffect(() => {
         const fetchInfo = async () => {
             const info = await generateCompanyInfo();
             setCompanyInfo(info);
-            setChatHistory([
+            setChatHistory((prev) => [
                 { hideInChat: true, role: "model", text: info },
-                { role: "model", text: "👋 Hey there! How can I help you today?", hideInChat: false },
+                ...prev,
             ]);
         };
         fetchInfo();
@@ -39,6 +49,11 @@ const ChatbotApp = () => {
                 { role: "model", text, hideInChat: false },
             ]);
         };
+
+        if (import.meta.env.DEV && import.meta.env.VITE_LOCAL_DEMO === "true") {
+            updateHistory("Chatbot is unavailable in local demo mode.");
+            return;
+        }
 
         const apiHistory = history.map(({ role, text }) => ({
             role: role === "model" ? "assistant" : role,
@@ -101,9 +116,9 @@ const ChatbotApp = () => {
 
     return (
         <div className={`container ${showChatBot ? "show-chatbot" : ""}`}>
-            <button onClick={() => setShowChatbot((p) => !p)} id="chatbot-toggler">
-                <span className="material-symbols-rounded">mode_comment</span>
-                <span className="material-symbols-rounded">close</span>
+            <button onClick={() => setShowChatbot((p) => !p)} id="chatbot-toggler" aria-label={showChatBot ? "Close chatbot" : "Open chatbot"}>
+                <span><MessageCircle aria-hidden="true" /></span>
+                <span><X aria-hidden="true" /></span>
             </button>
 
             <div className="chatbot-popup">
@@ -112,8 +127,8 @@ const ChatbotApp = () => {
                         <ChatbotIcon />
                         <h2 className="logo-text">Chatbot</h2>
                     </div>
-                    <button onClick={() => setShowChatbot((p) => !p)} className="material-symbols-rounded">
-                        keyboard_arrow_down
+                    <button onClick={() => setShowChatbot((p) => !p)} aria-label="Close chatbot">
+                        <ChevronDown aria-hidden="true" />
                     </button>
                 </div>
 

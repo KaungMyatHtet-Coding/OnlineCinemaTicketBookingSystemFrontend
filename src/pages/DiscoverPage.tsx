@@ -11,8 +11,8 @@ interface DiscoverPageProps {
   isAuthenticated: boolean;
 }
 
-interface Movie {
-  id: string;
+interface PopularMovieDto {
+  id: number;
   title: string;
   description: string;
   moviePosterUrl: string;
@@ -20,6 +20,19 @@ interface Movie {
   duration: string;
   popularityRating: number;
   genres: { name: string }[];
+  releaseDate: string;
+  rating: string;
+}
+
+interface Movie {
+  id: string;
+  title: string;
+  description: string;
+  image: string;
+  trailerUrl: string;
+  duration: string;
+  rating: number;
+  genre: string;
   releaseDate: string;
   ageRating: string;
 }
@@ -57,7 +70,7 @@ export const DiscoverPage = ({ isAuthenticated }: DiscoverPageProps) => {
         const moviesApiResponse = await moviesResponse.json();
         const genresApiResponse = await genresResponse.json();
 
-        const moviesData = moviesApiResponse.data.map((movie: any) => ({
+        const moviesData = moviesApiResponse.data.map((movie: PopularMovieDto) => ({
           id: movie.id.toString(),
           title: movie.title,
           description: movie.description,
@@ -65,7 +78,7 @@ export const DiscoverPage = ({ isAuthenticated }: DiscoverPageProps) => {
           trailerUrl: movie.trailerUrl,
           duration: movie.duration,
           rating: movie.popularityRating,
-          genre: movie.genres.map((g: any) => g.name).join(', '),
+          genre: movie.genres.map((g) => g.name).join(', '),
           releaseDate: new Date(movie.releaseDate).toLocaleString('en-US', {
             weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
           }),

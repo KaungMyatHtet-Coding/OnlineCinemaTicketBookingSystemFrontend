@@ -84,6 +84,7 @@ export const AddAdminPage = () => {
                   <Label htmlFor="name" className="text-foreground">Full Name</Label>
                   <Input
                     id="name"
+                    autoComplete="name"
                     value={adminData.name}
                     onChange={(e) => handleInputChange("name", e.target.value)}
                     className="bg-secondary/50 border-border/50 text-foreground"
@@ -95,6 +96,7 @@ export const AddAdminPage = () => {
                   <Input
                     id="email"
                     type="email"
+                    autoComplete="email"
                     value={adminData.email}
                     onChange={(e) => handleInputChange("email", e.target.value)}
                     className="bg-secondary/50 border-border/50 text-foreground"
@@ -106,6 +108,7 @@ export const AddAdminPage = () => {
                   <Input
                     id="password"
                     type="password"
+                    autoComplete="new-password"
                     value={adminData.password}
                     onChange={(e) => handleInputChange("password", e.target.value)}
                     className="bg-secondary/50 border-border/50 text-foreground"

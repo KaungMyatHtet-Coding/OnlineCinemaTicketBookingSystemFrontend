@@ -9,12 +9,12 @@ interface MovieCardProps {
     title: string;
     image: string;
     duration: string;
-    rating: string;
+    rating: string | number;
     genre: string;
     releaseDate: string;
     ageRating: string;
     trailerUrl: string;
-    status: string;
+    status?: string;
   };
   onBookTicket?: (movieId: string) => void;
   onViewDetails?: (movieId: string) => void;

@@ -118,6 +118,7 @@ export const LoginForm = ({ onSwitchToRegister, onForgotPassword, onLogin, onClo
                 <Input
                   id="email"
                   type="email"
+                  autoComplete="username"
                   value={email}
                   onChange={handleEmailChange}
                   className="bg-secondary/50 border-border/50 text-foreground placeholder:text-muted-foreground"
@@ -133,6 +134,7 @@ export const LoginForm = ({ onSwitchToRegister, onForgotPassword, onLogin, onClo
                   <Input
                     id="password"
                     type={showPassword ? "text" : "password"}
+                    autoComplete="current-password"
                     value={password}
                     onChange={handlePasswordChange}
                     className="bg-secondary/50 border-border/50 text-foreground placeholder:text-muted-foreground pr-10"

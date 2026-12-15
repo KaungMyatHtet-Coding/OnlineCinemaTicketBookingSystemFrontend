@@ -84,8 +84,7 @@ export const EditProfilePage = () => {
 
             const uploadResponse = await fetchWithAuth("/auth/me/profile-picture", {
                 method: 'POST',
-                body: formData,
-                useJson: false
+                body: formData
             });
 
             if(!uploadResponse.ok){
@@ -178,6 +177,7 @@ export const EditProfilePage = () => {
                   <Input
                     id="name"
                     name="name"
+                    autoComplete="name"
                     value={profileData.name}
                     onChange={handleInputChange}
                     className="bg-input border-border text-foreground"
@@ -190,6 +190,7 @@ export const EditProfilePage = () => {
                     id="email"
                     name="email"
                     type="email"
+                    autoComplete="email"
                     value={profileData.email}
                     readOnly
                     className="bg-input border-border text-foreground"

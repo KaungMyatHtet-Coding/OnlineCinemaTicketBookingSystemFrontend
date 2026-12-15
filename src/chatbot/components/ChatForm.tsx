@@ -1,6 +1,7 @@
 // src/chatbot/components/ChatForm.tsx
 import { useRef, FormEvent } from "react";
 import type { ChatRow } from "../ChatbotApp";
+import { ArrowUp } from "lucide-react";
 
 interface Props {
     chatHistory: ChatRow[];
@@ -22,15 +23,7 @@ const ChatForm = ({ chatHistory, setChatHistory, generateBotResponse }: Props) =
             { role: "user", text: userMessage, hideInChat: false },
         ];
 
-        setChatHistory(nextHistory);
-
-        // Add "Thinking..." placeholder
-        setTimeout(() => {
-            setChatHistory((prev) => [
-                ...prev,
-                { role: "model", text: "Thinking...", hideInChat: false },
-            ]);
-        }, 100);
+        setChatHistory([...nextHistory, { role: "model", text: "Thinking...", hideInChat: false }]);
 
         // Call API
         generateBotResponse(nextHistory);
@@ -45,8 +38,8 @@ const ChatForm = ({ chatHistory, setChatHistory, generateBotResponse }: Props) =
                 className="message-input"
                 required
             />
-            <button className="material-symbols-rounded" type="submit">
-                keyboard_arrow_up
+            <button type="submit" aria-label="Send message">
+                <ArrowUp aria-hidden="true" />
             </button>
         </form>
     );

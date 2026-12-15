@@ -131,6 +131,7 @@ export const RegisterForm = ({ onSwitchToLogin, onSuccess }: RegisterFormProps) 
                 <Input
                   id="username"
                   type="text"
+                  autoComplete="name"
                   value={formData.username}
                   onChange={(e) => handleChange("username", e.target.value)}
                   className="bg-secondary/50 border-border/50 text-foreground placeholder:text-muted-foreground"
@@ -145,6 +146,7 @@ export const RegisterForm = ({ onSwitchToLogin, onSuccess }: RegisterFormProps) 
                 <Input
                   id="email"
                   type="email"
+                  autoComplete="email"
                   value={formData.email}
                   onChange={(e) => handleChange("email", e.target.value)}
                   className="bg-secondary/50 border-border/50 text-foreground placeholder:text-muted-foreground"
@@ -160,6 +162,7 @@ export const RegisterForm = ({ onSwitchToLogin, onSuccess }: RegisterFormProps) 
                   <Input
                     id="password"
                     type={showPassword ? "text" : "password"}
+                    autoComplete="new-password"
                     value={formData.password}
                     onChange={(e) => handleChange("password", e.target.value)}
                     className="bg-secondary/50 border-border/50 text-foreground placeholder:text-muted-foreground pr-10"
@@ -185,6 +188,7 @@ export const RegisterForm = ({ onSwitchToLogin, onSuccess }: RegisterFormProps) 
                   <Input
                     id="confirmPassword"
                     type={showConfirmPassword ? "text" : "password"}
+                    autoComplete="new-password"
                     value={formData.confirmPassword}
                     onChange={(e) => handleChange("confirmPassword", e.target.value)}
                     className="bg-secondary/50 border-border/50 text-foreground placeholder:text-muted-foreground pr-10"

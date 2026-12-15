@@ -97,12 +97,12 @@ const App = () => (
           {/* User Facing Routes */}
           <Route element={<UserLayout />}>
             <Route index path="/" element={<HomePage />} />
-            <Route path="/discover" element={<DiscoverPage onPageChange={() => {}} isAuthenticated={isAuthenticated()} />} />
+            <Route path="/discover" element={<DiscoverPage isAuthenticated={isAuthenticated()} />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/services" element={<ServicePage />} />
               <Route path="/chatbot" element={<ChatbotPage />} />
             <Route path="/coming-soon" element={<ComingSoonPage onPageChange={() => {}} isAuthenticated={isAuthenticated()} />} />
-            <Route path="/movies/:id" element={<MovieDetailsPage movieId={null} onPageChange={() => {}} />} />
+            <Route path="/movies/:id" element={<MovieDetailsPage />} />
             <Route path="/booking/:id" element={<ProtectedRoute><BookingPage /></ProtectedRoute>} />
             <Route path="/food" element={<ProtectedRoute><FoodComboPage /></ProtectedRoute>} />
             <Route path="/profile" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />

@@ -20,7 +20,7 @@ const CheckoutModal = ({ totalPrice, onCheckout, onCancel }) => {
   };
 
   const handleCheckoutClick = () => {
-    onCheckout(cardDetails);
+    onCheckout(import.meta.env.DEV && import.meta.env.VITE_LOCAL_DEMO === "true" ? { cardNumber: "DEMO", expiryDate: "DEMO", cvc: "DEMO" } : cardDetails);
   };
 
   return (
@@ -31,7 +31,7 @@ const CheckoutModal = ({ totalPrice, onCheckout, onCancel }) => {
         <div className="mb-4">
           <p className="text-lg">Total Price: <span className="font-bold text-primary">{totalPrice.toFixed(2)} Ks</span></p>
         </div>
-        <div className="space-y-4">
+        {import.meta.env.DEV && import.meta.env.VITE_LOCAL_DEMO === "true" ? <p>Demo payment only. Do not enter card details.</p> : <div className="space-y-4">
           <input
             type="text"
             name="cardNumber"
@@ -56,7 +56,7 @@ const CheckoutModal = ({ totalPrice, onCheckout, onCancel }) => {
             onChange={handleInputChange}
             className="w-full bg-input text-white p-2 rounded border border-border/50 focus:ring-primary focus:border-primary"
           />
-        </div>
+        </div>}
         <div className="mt-6 flex justify-end gap-4">
           <Button variant="outline" onClick={onCancel}>
             Cancel
@@ -166,7 +166,7 @@ export const FoodComboPage = () => {
         const mapped = comboData.map((c) => ({
           id: c.id.toString(),
           name: c.comboName,
-          image: c.photoUrl || "https://via.placeholder.com/150",
+          image: c.photoUrl || (import.meta.env.DEV && import.meta.env.VITE_LOCAL_DEMO === "true" ? "/placeholder.svg" : "https://via.placeholder.com/150"),
           price: parseFloat(c.comboPrice), // Ensure price is a number
           items: c.foods.map((f) => f.name),
         }));
@@ -240,7 +240,7 @@ export const FoodComboPage = () => {
                   className="bg-card/50 border-border/50 p-4 hover:border-primary/50 transition-colors relative flex flex-col"
                 >
                   <img
-                    src={food.photoUrl || "https://via.placeholder.com/150"}
+                    src={food.photoUrl || (import.meta.env.DEV && import.meta.env.VITE_LOCAL_DEMO === "true" ? "/placeholder.svg" : "https://via.placeholder.com/150")}
                     alt={food.name}
                     className="w-full h-32 object-cover rounded-md mb-3"
                   />

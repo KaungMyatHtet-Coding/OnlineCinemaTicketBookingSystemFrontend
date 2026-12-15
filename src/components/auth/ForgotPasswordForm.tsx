@@ -20,6 +20,10 @@ export const ForgotPasswordForm = ({ onBack }: ForgotPasswordFormProps) => {
 
   const handleRequestOtp = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (import.meta.env.DEV && import.meta.env.VITE_LOCAL_DEMO === "true") {
+      setError("Password reset email is disabled in local demo mode.");
+      return;
+    }
     if (!email) {
       setError("Email is required.");
       return;
@@ -94,6 +98,7 @@ export const ForgotPasswordForm = ({ onBack }: ForgotPasswordFormProps) => {
                   <Input
                     id="email"
                     type="email"
+                    autoComplete="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     className="bg-secondary/50 border-border/50 text-foreground placeholder:text-muted-foreground"
@@ -124,6 +129,7 @@ export const ForgotPasswordForm = ({ onBack }: ForgotPasswordFormProps) => {
                   <Input
                     id="otp"
                     type="text"
+                    autoComplete="one-time-code"
                     value={otp}
                     onChange={(e) => setOtp(e.target.value)}
                     className="bg-secondary/50 border-border/50 text-foreground placeholder:text-muted-foreground"
@@ -136,6 +142,7 @@ export const ForgotPasswordForm = ({ onBack }: ForgotPasswordFormProps) => {
                   <Input
                     id="newPassword"
                     type="password"
+                    autoComplete="new-password"
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
                     className="bg-secondary/50 border-border/50 text-foreground placeholder:text-muted-foreground"
